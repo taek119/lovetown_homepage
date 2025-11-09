@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LOVETOWN 프로젝트 포트폴리오 (최종 디자인)</title>
+
+    <style>
+        /* [1] LOVETOWN 앱 테마 색상 정의 (FF3A8F 적용) */
+        :root {
+            --new-pink: #FF3A8F;
+            --bg: var(--new-pink);
+            --card: #FFF0F5;
+            --text: #ffffff;
+            --muted: #FFEBEB;
+            --primary: #ffffff;
+            --ring: #FFE4E1;
+            --border: #FF69A3;
+            --link: #FFDAB9;
+            --nav-height: 60px;
+        }
+        html { scroll-behavior: smooth; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        /* [2] 네비게이션 스타일 */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(255, 58, 143, 0.95);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            height: var(--nav-height);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 5%;
+        }
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            margin-right: auto;
+        }
+        .nav-brand img {
+            height: 30px; width: 30px; object-fit: contain; margin-right: 10px;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+        nav ul li {
+            margin: 0 15px;
+        }
+        nav ul li a {
+            color: var(--text);
+            text-decoration: none;
+            padding: 15px 0;
+            display: block;
+            transition: color 0.3s, border-bottom 0.3s;
+            font-weight: 600;
+        }
+        nav ul li a:hover {
+            color: var(--link);
+            border-bottom: 2px solid var(--link);
+        }
+
+        /* [3] 섹션 스타일 */
+        .section {
+            padding: 60px 5% 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        #home {
+            min-height: calc(100vh - var(--nav-height));
+            padding-top: var(--nav-height);
+            justify-content: center;
+        }
+        h1, h2 { color: var(--primary); margin-bottom: 20px; }
+        h1 { font-size: 3em; }
+        h2 { font-size: 2em; }
+        p { max-width: 800px; margin-bottom: 15px; color: var(--text); font-size: 1.25em; }
+        .container { width: 100%; max-width: 1200px; margin-top: 20px; }
+
+        /* 기능 목록 */
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+            text-align: center;
+        }
+        .feature-item {
+            cursor: pointer;
+            padding: 0;
+            min-height: 400px;
+            position: relative;
+            background-color: var(--card);
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            transition: transform 0.3s, box-shadow 0.3s;
+            color: #333;
+            overflow: hidden;
+        }
+        .feature-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .feature-logo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: bottom;
+        }
+        .gradient-overlay {
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(to top, rgba(255,58,143,0.8) 0%, rgba(255,58,143,0.6) 20%, rgba(255,58,143,0) 60%);
+            z-index: 10;
+        }
+        .feature-text-overlay {
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 100%;
+            z-index: 20;
+            color: var(--text);
+            padding: 20px 15px;
+            text-align: left;
+        }
+        .feature-text-overlay h3 {
+            color: var(--primary);
+            margin-bottom: 5px;
+            font-size: 1.5em;
+        }
+        .feature-text-overlay p {
+            color: var(--muted);
+            font-size: 1em;
+            line-height: 1.4;
+            margin-bottom: 0;
+        }
+
+        /* 팀원 */
+        .team-grid { display: flex; gap: 30px; justify-content: center; margin-top: 40px; }
+        .team-member { flex-basis: 45%; background-color: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 25px; }
+        .team-member h3 { color: var(--bg); margin-bottom: 5px; }
+        .team-member p { color: #555; font-size: 1em; }
+
+        /* 상태 박스 */
+        .status-box {
+            max-width: 800px;
+            text-align: center;
+            margin: 40px auto;
+            color: #333;
+            padding: 25px;
+            background-color: var(--card);
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+        .status-box h3 { color: var(--bg); }
+        .status-box p { color: #555; }
+        .status-box p.highlight { color: var(--bg); font-weight: bold; }
+
+        /* 반응형 */
+        @media (max-width: 1200px) { .feature-list { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 768px) { .feature-list { grid-template-columns: 1fr; } }
+
+        /* 이미지 */
+        .app-mockup-img { max-width: 40%; margin: 40px auto; display: block; }
+        .house-concept-img { max-width: 50%; margin-top: 60px; display: block; }
+
+        /* 모달 */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0; top: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background-color: var(--card);
+            color: #333;
+            padding: 30px;
+            border: 1px solid var(--border);
+            width: 80%;
+            max-width: 700px;
+            border-radius: 10px;
+            position: relative;
+            animation: fadeIn 0.3s;
+        }
+        .modal-content h3 { color: var(--bg); margin-top: 0; border-bottom: 2px solid var(--border); padding-bottom: 10px; }
+        .modal-content p { color: #555; text-align: left; line-height: 1.8; }
+
+        .close { position: absolute; top: 10px; right: 20px; font-size: 36px; color: #aaa; cursor: pointer; }
+        .close:hover { color: var(--bg); }
+
+        @keyframes fadeIn { from {opacity: 0; transform: scale(0.95);} to {opacity: 1; transform: scale(1);} }
+
+        /* 피드백 버튼 */
+        .feedback-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 3000;
+            background-color: var(--new-pink);
+            color: white;
+            border: 2px solid var(--muted);
+            border-radius: 50px;
+            padding: 12px 20px;
+            font-weight: bold;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+            transition: background-color 0.3s, transform 0.3s;
+            cursor: pointer;
+        }
+        .feedback-button:hover {
+            background-color: #FF66A3;
+            transform: translateY(-2px);
+        }
+
+        /* 피드백 모달 내부 폼 */
+        .modal-content .form-group { margin-bottom: 15px; text-align: left; }
+        .modal-content label { display: block; margin-bottom: 5px; color: #333; font-weight: 600; }
+        .modal-content input[type="text"], .modal-content textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            resize: vertical;
+        }
+        .modal-content button {
+            background-color: var(--bg);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="nav-brand">
+            <img src="Group 215.png" alt="LOVETOWN 로고">
+            <a href="#home" style="color: var(--primary); text-decoration: none; font-weight: 700;">LOVETOWN</a>
+        </div>
+        <ul>
+            <li><a href="#about">소개</a></li>
+            <li><a href="#projects">기능</a></li>
+            <li><a href="#skills">개발 현황</a></li>
+            <li><a href="#contact">팀</a></li>
+        </ul>
+    </nav>
+
+    <header id="home" class="section">
+        <img src="Group 215.png" alt="LOVETOWN 로고" style="width:250px;margin-bottom:40px;">
+        <h1>Welcome to LOVETOWN</h1>
+        <p>커플들만의 SNS, 그들만의 공감대와 고민,<br>데이트 코스 등을 나누는 장소가 될 것입니다.</p>
+    </header>
+
+    <section id="about" class="section">
+        <h2>LOVETOWN 소개: 우리만의 마을 이야기</h2>
+        <img src="lovetown소개.png" class="app-mockup-img">
+        <p>LOVETOWN은 단순한 SNS를 넘어 **커플 전용 SNS**입니다. <br>활동량에 따라 집이 성장하며, 커플들의 마을을 만들어갑니다.</p>
+        <img src="upgrade.png" class="house-concept-img">
+    </section>
+
+    <section id="projects" class="section">
+        <h2>주요 기능</h2>
+        <div class="container feature-list">
+            <div class="feature-item" id="feature-feed"><img src="feed.png" class="feature-logo"><div class="gradient-overlay"></div><div class="feature-text-overlay"><h3>피드</h3><p>우리 커플의 일상 공유</p></div></div>
+            <div class="feature-item" id="feature-recommend"><img src="recommend.png" class="feature-logo"><div class="gradient-overlay"></div><div class="feature-text-overlay"><h3>추천</h3><p>새로운 커플 탐색</p></div></div>
+            <div class="feature-item" id="feature-review"><img src="review.png" class="feature-logo"><div class="gradient-overlay"></div><div class="feature-text-overlay"><h3>리뷰</h3><p>방문 장소 리뷰</p></div></div>
+            <div class="feature-item" id="feature-anonymous"><img src="community.png" class="feature-logo"><div class="gradient-overlay"></div><div class="feature-text-overlay"><h3>익명 게시판</h3><p>연애 고민 공유</p></div></div>
+        </div>
+    </section>
+
+    <section id="skills" class="section">
+        <h2>개발 현황</h2>
+        <div class="status-box">
+            <h3>현재 진행 상황 요약</h3>
+            <p class="highlight">리뷰 페이지를 제외한 핵심 기능은 모두 구현 완료!</p>
+            <p>서버 최적화 및 디자인 수정 작업 중입니다.</p>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <h2>팀 소개</h2>
+        <div class="container team-grid">
+            <div class="team-member"><h3>정현택</h3><p><strong>개발</strong> 및 공동기획</p></div>
+            <div class="team-member"><h3>이지민</h3><p><strong>디자인</strong> 및 공동기획</p></div>
+        </div>
+    </section>
+
+    <!-- 피드백 모달 -->
+    <div id="modal-feedback-form" class="modal">
+        <div class="modal-content">
+            <span class="close" id="close-feedback">&times;</span>
+            <h3>💌 LOVETOWN 피드백 및 문의</h3>
+            <form action="https://formsubmit.co/marry1199@naver.com" method="POST" target="_blank">
+                <input type="hidden" name="_subject" value="LOVETOWN 포트폴리오 피드백">
+                <div class="form-group"><label>⭐ 기대/만족도</label><input type="text" name="별점평가" placeholder="5점 만점 (예: 4점)" required></div>
+                <div class="form-group"><label>👍 좋았던 점</label><textarea name="기대되거나좋았던점" rows="3"></textarea></div>
+                <div class="form-group"><label>👎 아쉬운 점</label><textarea name="아쉽거나개선할점" rows="3"></textarea></div>
+                <div class="form-group"><label>❓ 궁금한 점</label><input type="text" name="궁금한점" placeholder="연락처 포함 가능"></div>
+                <button type="submit">제출하기</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 피드백 버튼 -->
+    <a id="feedback-button" class="feedback-button" title="LOVETOWN 피드백 및 문의 남기기">💌 피드백 / 문의하기</a>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // 피드백 모달 열기
+            const feedbackButton = document.getElementById('feedback-button');
+            const feedbackModal = document.getElementById('modal-feedback-form');
+            const closeFeedbackButton = document.getElementById('close-feedback');
+
+            if (feedbackButton && feedbackModal && closeFeedbackButton) {
+                feedbackButton.onclick = (e) => {
+                    e.preventDefault();
+                    feedbackModal.style.display = 'flex';
+                    document.body.style.overflow = 'hidden';
+                };
+                closeFeedbackButton.onclick = () => {
+                    feedbackModal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                };
+                feedbackModal.addEventListener('click', (event) => {
+                    if (event.target === feedbackModal) {
+                        feedbackModal.style.display = 'none';
+                        document.body.style.overflow = 'auto';
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
